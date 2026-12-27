@@ -19,3 +19,9 @@
 **Summary:** Enabled Tauri `custom-protocol` feature by default so standalone release builds embed `dist/` assets instead of connecting to `localhost:1420`, then rebuilt and relaunched `hwmon.exe`.
 **Changes:**
 - Modified `i:\hwmon\src-tauri\Cargo.toml`: Added `[features] default = ["custom-protocol"]` (`custom-protocol = ["tauri/custom-protocol"]`).
+
+## [2026-12-27 21:33:15 +06:00]
+**Summary:** Moved the desktop widget to the secondary monitor (`Display 2`) and updated the default config to prefer the secondary screen when two displays are connected.
+**Changes:**
+- Modified `i:\hwmon\widgets.json`: Set `preferredMonitorIndex` to `1` (`Display 2`, `top-right`) and cleared saved primary-monitor coordinates.
+- Modified `i:\hwmon\src-tauri\src\config.rs`: Updated default `preferred_monitor_index` to `1` (automatically clamps back to `0` when running on a single monitor).

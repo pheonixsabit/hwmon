@@ -48,3 +48,10 @@
 1. Stop the running `hwmon.exe` instance so the release binary can be overwritten.
 2. Add `[features] default = ["custom-protocol"]` (`custom-protocol = ["tauri/custom-protocol"]`) to `src-tauri/Cargo.toml`.
 3. Rebuild `hwmon.exe --release`, relaunch it live, verify it serves embedded assets cleanly, update `changelog.md`, and push the fix to GitHub.
+
+## [2026-12-27 21:30:02 +06:00]
+**Intent:** Move the desktop widget to the secondary monitor (`Display 2`) and default new configurations to prefer the secondary screen when two monitors are connected (falling back to Display 1 on single-monitor setups).
+**Planned Approach:**
+1. Update `i:\hwmon\widgets.json` to target `preferredMonitorIndex: 1` (`top-right` on Display 2) and clear saved primary coordinates.
+2. Update `preferred_monitor_index` default in `src-tauri/src/config.rs` from `0` to `1` (clamped automatically when only 1 display is connected).
+3. Relaunch `hwmon.exe` on Display 2, verify its window position, update `changelog.md`, and push the config default change.

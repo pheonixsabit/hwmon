@@ -42,7 +42,7 @@ impl Default for WidgetConfig {
             poll_interval_ms: 1000,
             opacity_percent: 94,
             compact_mode: false,
-            preferred_monitor_index: 0,
+            preferred_monitor_index: 1,
             anchor: "top-right".to_string(),
             window_x: None,
             window_y: None,
