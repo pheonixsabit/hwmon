@@ -112,6 +112,7 @@ class HardwareWidgetApp {
     if (!this.config) return;
     const alpha = Math.min(1, Math.max(0.45, this.config.opacityPercent / 100));
     document.documentElement.style.setProperty("--panel-alpha", alpha.toFixed(2));
+    document.documentElement.dataset.theme = this.config.theme || "amd";
     this.root.classList.toggle("is-compact", this.config.compactMode);
   }
 
@@ -355,6 +356,13 @@ class HardwareWidgetApp {
 
       <div class="drawer-group">
         <div class="drawer-row">
+          <span>Theme</span>
+          <select id="theme-select" class="select-input" aria-label="Color theme">
+            <option value="amd" ${cfg.theme === "amd" ? "selected" : ""}>AMD Radeon</option>
+            <option value="graphite" ${cfg.theme === "graphite" ? "selected" : ""}>Graphite</option>
+          </select>
+        </div>
+        <div class="drawer-row">
           <span>Update rate</span>
           <select id="poll-select" class="select-input" aria-label="Sensor update interval">
             <option value="500" ${cfg.pollIntervalMs === 500 ? "selected" : ""}>0.5 s (Fast)</option>
@@ -380,6 +388,17 @@ class HardwareWidgetApp {
           this.config?.preferredMonitorIndex ??
           0;
         void this.moveToDisplay(currentIdx, anchorSelect.value);
+      };
+    }
+
+    const themeSelect =
+      this.drawerContainerEl.querySelector<HTMLSelectElement>("#theme-select");
+    if (themeSelect) {
+      themeSelect.onchange = () => {
+        const chosen = themeSelect.value;
+        void this.updateConfig((c) => {
+          c.theme = chosen;
+        });
       };
     }
 

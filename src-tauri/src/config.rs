@@ -15,9 +15,15 @@ pub struct TileConfig {
     pub sensor_id: Option<String>,
 }
 
+fn default_theme() -> String {
+    "amd".to_string()
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct WidgetConfig {
+    #[serde(default = "default_theme")]
+    pub theme: String,
     pub always_on_top: bool,
     pub locked_position: bool,
     pub click_through: bool,
@@ -36,11 +42,12 @@ pub struct WidgetConfig {
 impl Default for WidgetConfig {
     fn default() -> Self {
         Self {
+            theme: default_theme(),
             always_on_top: true,
             locked_position: false,
             click_through: false,
             poll_interval_ms: 1000,
-            opacity_percent: 94,
+            opacity_percent: 78,
             compact_mode: false,
             preferred_monitor_index: 1,
             anchor: "top-right".to_string(),

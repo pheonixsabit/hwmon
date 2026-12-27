@@ -55,6 +55,7 @@ export interface TileConfig {
 }
 
 export interface WidgetConfig {
+  theme: string;
   alwaysOnTop: boolean;
   lockedPosition: boolean;
   clickThrough: boolean;

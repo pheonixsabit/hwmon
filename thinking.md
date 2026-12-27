@@ -55,3 +55,10 @@
 1. Update `i:\hwmon\widgets.json` to target `preferredMonitorIndex: 1` (`top-right` on Display 2) and clear saved primary coordinates.
 2. Update `preferred_monitor_index` default in `src-tauri/src/config.rs` from `0` to `1` (clamped automatically when only 1 display is connected).
 3. Relaunch `hwmon.exe` on Display 2, verify its window position, update `changelog.md`, and push the config default change.
+
+## [2026-12-27 21:48:16 +06:00]
+**Intent:** Make the desktop widget panel translucent and add an AMD-themed visual palette (Radeon crimson + Ryzen amber on frosted carbon) as the default theme.
+**Planned Approach:**
+1. Update `src/tokens.css` and `src/styles.css` with the translucent AMD Radeon/Ryzen theme (default `78%` surface opacity, frosted blur, crimson accent, Ryzen orange secondary, crimson top hairline) plus an optional Graphite theme toggle.
+2. Add `theme` (`"amd"` default) and `opacity_percent: 78` to `src-tauri/src/config.rs`, `src/types.ts`, `src/main.ts`, and `widgets.json`.
+3. Build frontend, verify `sloplint`, rebuild `hwmon.exe --release`, relaunch on Display 2, log to `changelog.md`, and push to GitHub.

@@ -25,3 +25,9 @@
 **Changes:**
 - Modified `i:\hwmon\widgets.json`: Set `preferredMonitorIndex` to `1` (`Display 2`, `top-right`) and cleared saved primary-monitor coordinates.
 - Modified `i:\hwmon\src-tauri\src\config.rs`: Updated default `preferred_monitor_index` to `1` (automatically clamps back to `0` when running on a single monitor).
+
+## [2026-12-27 21:50:40 +06:00]
+**Summary:** Added a translucent frosted panel finish (`78%` default opacity with blur) and made the AMD Radeon / Ryzen crimson-and-amber palette the default theme, with a Graphite alternate in the Customize drawer.
+**Changes:**
+- Modified `i:\hwmon\src\tokens.css` & `i:\hwmon\src\styles.css`: Styled default `:root` tokens for AMD Radeon (`#f0323c` crimson accent, `#ff7a29` Ryzen orange secondary, translucent dark carbon surface, top crimson accent border, frosted blur) and preserved `:root[data-theme="graphite"]`.
+- Modified `i:\hwmon\src-tauri\src\config.rs`, `i:\hwmon\src\types.ts`, `i:\hwmon\src\main.ts`, and `i:\hwmon\widgets.json`: Added persisted `theme` (`"amd"` default), lowered default `opacityPercent` to `78`, and added a Theme selector in the Customize drawer.
