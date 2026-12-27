@@ -1,0 +1,47 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Graphite-Signal (custom) · scope: app · v2.0.0 */
+/* Critique: compact desktop telemetry instrument; restrained neutral surfaces with single emerald signal and thermal state tokens */
+
+:root {
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-data: "Cascadia Mono", "Consolas", ui-monospace, monospace;
+
+  --panel-alpha: 0.94;
+  --color-canvas: transparent;
+  --color-panel: rgba(17, 21, 26, var(--panel-alpha));
+  --color-surface-2: rgba(27, 33, 41, 0.92);
+  --color-surface-3: rgba(38, 46, 57, 0.95);
+  --color-track: rgba(255, 255, 255, 0.08);
+  --color-border: rgba(255, 255, 255, 0.11);
+  --color-border-strong: rgba(255, 255, 255, 0.2);
+
+  --color-ink: #edf1f5;
+  --color-ink-muted: #9aa6b5;
+  --color-ink-subtle: #6e7b8b;
+
+  --color-accent: #4cc9a0;
+  --color-accent-ink: #0a1410;
+  --color-accent-soft: rgba(76, 201, 160, 0.18);
+  --color-secondary: #5fa8f5;
+  --color-secondary-soft: rgba(95, 168, 245, 0.18);
+  --color-warn: #ebb450;
+  --color-crit: #ea6464;
+  --color-focus: #7adbb9;
+
+  --radius-panel: 12px;
+  --radius-control: 6px;
+  --radius-bar: 3px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.25rem;
+
+  --dur-micro: 110ms;
+  --dur-short: 200ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}

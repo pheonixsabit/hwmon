@@ -1,0 +1,11 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+
+# Local runtime state & OS files
+widgets.json
+.DS_Store
+Thumbs.db
+*.log

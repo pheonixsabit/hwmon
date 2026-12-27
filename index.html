@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Compact Windows 11 desktop widget for processor, graphics, memory, network, and storage telemetry."
+    />
+    <title>HWMon Widget</title>
+    <link rel="stylesheet" href="./src/tokens.css" />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div id="app" class="widget-shell" aria-live="polite">
+      <header class="panel-header" data-tauri-drag-region>
+        <div class="brand-group" data-tauri-drag-region>
+          <span class="panel-title" data-tauri-drag-region>Hardware monitor</span>
+        </div>
+      </header>
+      <main class="panel-body">
+        <div class="state-box">Sampling system sensors…</div>
+      </main>
+    </div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

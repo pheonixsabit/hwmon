@@ -1,0 +1,43 @@
+## [2026-12-26 22:53:49 +06:00]
+**Intent:** Start a new hardware monitor project (`i:\hwmon`) using a suitable sensor backend while preparing for the user's detailed frontend display requirements.
+**Planned Approach:**
+1. Inspect available local runtimes (Node.js, Python, .NET, Rust) and existing hardware sensor sources/WMI namespaces (LibreHardwareMonitor, OpenHardwareMonitor, HWiNFO, HWMonitor, `nvidia-smi`) on this Windows system.
+2. Report ready backend options concisely and invite the user to share their frontend display details.
+
+## [2026-12-26 22:54:35 +06:00]
+**Intent:** Create a modular architecture and implementation plan for a Windows widget-style hardware monitor so new metrics and widgets can be added incrementally.
+**Planned Approach:**
+1. Query local hardware specs (CPU, GPU, memory, OS version) and installed SDK versions (.NET, Node.js, Rust, Python) to choose the best backend sensor bridge and desktop widget shell.
+2. Design a plugin-friendly sensor backend (LibreHardwareMonitor / Windows performance counters + GPU sensors) paired with a lightweight desktop widget frontend supporting draggable, always-on-top, customizable metric cards (CPU/GPU/RAM/disk/network usage, temperatures, clocks).
+3. Write the full plan to `i:\hwmon\PLAN.md` and present an actionable plan artifact, then log completion to `i:\hwmon\changelog.md`.
+
+## [2026-12-26 22:56:44 +06:00]
+**Intent:** Check the user's Antigravity credit limit / quota status and build the Windows 11 desktop widget hardware monitor in `i:\hwmon`.
+**Planned Approach:**
+1. Consult `antigravity-guide` (and local `agy` CLI if supported) to inspect or report how to view the current AI credit limit and quota usage.
+2. Scaffold and build the Tauri v2 + Rust + TypeScript desktop widget hardware monitor in `i:\hwmon` with native Windows sensors (`sysinfo` + Windows PDH GPU/VRAM counters), MSI Afterburner `MAHMSharedMemory` reader, and LibreHardwareMonitor WMI bridge.
+3. Build a clean, extensible frameless desktop widget UI (`CPU`, `GPU`, `RAM`, `Network/Disk`, plus live layout/widget toggle controls and tray menu), verify it compiles and runs cleanly, and log all changes in `i:\hwmon\changelog.md`.
+
+## [2026-12-26 22:57:33 +06:00]
+**Intent:** Build the hardware monitor as a single compact movable desktop panel tailored to the user's dual-monitor setup, and answer their Antigravity credit limit check.
+**Planned Approach:**
+1. Query Windows display geometry (`[System.Windows.Forms.Screen]::AllScreens` / `Win32_VideoController` / `Get-CimInstance`) to inspect both connected monitors (bounds, work areas, primary vs. secondary).
+2. Verify live Antigravity quota and AI credit limit check instructions on `antigravity.google`.
+3. Update `PLAN.md` and `implementation_plan.md` to reflect the single compact panel + dual-monitor snap/placement support, then build and verify the complete Tauri v2 desktop widget app in `i:\hwmon`.
+
+## [2026-12-26 22:58:21 +06:00]
+**Intent:** Initialize Git and create a public GitHub repository for `hwmon`, build the single-panel dual-monitor hardware monitor widget without tanking PC performance while the user plays an ARAM match, clarify the "audio project" slip, and answer the credit limit question.
+**Planned Approach:**
+1. Check `git`, `gh` (GitHub CLI / auth status), and Visual Studio C++ Build Tools (`vswhere.exe`) to pick a fast, low-CPU build path.
+2. Build and verify the single-panel dual-monitor desktop widget hardware monitor (`CPU`, `GPU`, `RAM`, `VRAM`, `Temperatures/Clocks` via native Windows counters + MSI Afterburner `MAHMSharedMemory` + LibreHardwareMonitor WMI, plus 1-monitor / 2-monitor switcher and off-screen clamping).
+3. Initialize the Git repository, commit clean project files, create and push the public GitHub repository (if `gh` is authenticated or via available plugin/CLI), and log everything in `changelog.md`.
+
+## [2026-12-27 20:55:09 +06:00]
+**Intent:** Execute the approved hardware monitor plan (`proceed`): build the single compact desktop widget panel with 1-monitor and 2-monitor support, multi-source Windows hardware telemetry, Git repo initialization, and public GitHub repository setup.
+**Planned Approach:**
+1. Verify workspace files, Visual Studio MSVC environment, and GitHub plugin / CLI authentication status.
+2. Update `PLAN.md` and `implementation_plan.md` to lock in the single compact panel and single/dual-monitor switching + off-screen rescue design.
+3. Build the Tauri v2 Rust backend (`src-tauri`) with modular sensor providers: native `sysinfo` + Windows PDH GPU/VRAM counters, MSI Afterburner `MAHMSharedMemory` shared memory reader, and `LibreHardwareMonitor` WMI reader, plus multi-monitor window management and `widgets.json` state persistence.
+4. Build the Vite + TypeScript frontend (`src`) with Hallmark token-driven CSS (`tokens.css`), GPU-composited `scaleX` bars, `tabular-nums` figures, extensible widget registry (`CPU`, `GPU`, `RAM`, `Disk & Network`, plus quick add/toggle drawer), and 1-click monitor switching (`Display 1` / `Display 2`), pin, lock, and corner-snap controls.
+5. Run frontend build and full Rust `cargo check` / `cargo build` + live sensor smoke test to verify telemetry on Ryzen 7 5700X and Radeon RX 9060 XT.
+6. Initialize Git, commit clean source files, publish as a public GitHub repository if authenticated, and log completion to `changelog.md`.

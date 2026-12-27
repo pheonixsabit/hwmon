@@ -1,0 +1,16 @@
+## [2026-12-26 22:55:10 +06:00]
+**Summary:** Inspected local hardware and SDK toolchains, then created the modular architecture and phased implementation plan for the Windows 11 desktop widget hardware monitor.
+**Changes:**
+- Created `i:\hwmon\thinking.md`: Logged initial exploration and architecture planning intents.
+- Created `i:\hwmon\PLAN.md`: Documented the Tauri v2 + Rust multi-source sensor backend (`sysinfo`/PDH, MSI Afterburner `MAHMSharedMemory`, LibreHardwareMonitor WMI) and extensible desktop widget registry plan.
+- Created `implementation_plan.md` artifact: Presented the interactive architecture diagram, phases, and window-layout choice for review.
+
+## [2026-12-27 21:15:30 +06:00]
+**Summary:** Built, verified, and launched the single-panel Windows 11 desktop widget hardware monitor with single-monitor and dual-monitor switching, multi-source Windows + MSI Afterburner telemetry, and Git repository setup.
+**Changes:**
+- Modified `i:\hwmon\PLAN.md`: Locked in the single compact panel architecture and 1-monitor / 2-monitor switching with off-screen rescue clamping.
+- Created `i:\hwmon\src-tauri\Cargo.toml`, `build.rs`, `tauri.conf.json`, `capabilities\default.json`, and `icons\`: Configured the frameless, transparent Tauri v2 desktop widget shell and system tray permissions.
+- Created `i:\hwmon\src-tauri\src\sensors\mod.rs`, `native_win.rs`, `afterburner_mahm.rs`, and `lhm_http.rs`: Implemented native `sysinfo` + DXGI + Windows PDH GPU/VRAM/disk telemetry, MSI Afterburner `MAHMSharedMemory` shared-memory integration, and LibreHardwareMonitor JSON server auto-discovery.
+- Created `i:\hwmon\src-tauri\src\config.rs`, `displays.rs`, and `main.rs`: Added `widgets.json` state persistence, `D1`/`D2` display enumeration and corner snapping, off-screen window rescue, system tray controls (including click-through overlay unlock), and `--dump-once` JSON verification mode.
+- Created `i:\hwmon\package.json`, `tsconfig.json`, `vite.config.ts`, `index.html`, `src\tokens.css`, `src\styles.css`, `src\types.ts`, `src\widgets\registry.ts`, and `src\main.ts`: Built the token-driven compact widget UI, extensible widget registry, custom sensor picker, and header monitor switcher (`0` errors/warnings in TypeScript, Vite, and `sloplint`).
+- Created `i:\hwmon\.gitignore` and `i:\hwmon\README.md`: Added repository ignore rules and build/customization documentation.
