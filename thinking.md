@@ -41,3 +41,10 @@
 4. Build the Vite + TypeScript frontend (`src`) with Hallmark token-driven CSS (`tokens.css`), GPU-composited `scaleX` bars, `tabular-nums` figures, extensible widget registry (`CPU`, `GPU`, `RAM`, `Disk & Network`, plus quick add/toggle drawer), and 1-click monitor switching (`Display 1` / `Display 2`), pin, lock, and corner-snap controls.
 5. Run frontend build and full Rust `cargo check` / `cargo build` + live sensor smoke test to verify telemetry on Ryzen 7 5700X and Radeon RX 9060 XT.
 6. Initialize Git, commit clean source files, publish as a public GitHub repository if authenticated, and log completion to `changelog.md`.
+
+## [2026-12-27 21:29:50 +06:00]
+**Intent:** Fix `localhost refused to connect` in standalone `hwmon.exe` by enabling Tauri's `custom-protocol` feature so the built `dist/` frontend assets are embedded directly in the binary.
+**Planned Approach:**
+1. Stop the running `hwmon.exe` instance so the release binary can be overwritten.
+2. Add `[features] default = ["custom-protocol"]` (`custom-protocol = ["tauri/custom-protocol"]`) to `src-tauri/Cargo.toml`.
+3. Rebuild `hwmon.exe --release`, relaunch it live, verify it serves embedded assets cleanly, update `changelog.md`, and push the fix to GitHub.

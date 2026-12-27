@@ -14,3 +14,8 @@
 - Created `i:\hwmon\src-tauri\src\config.rs`, `displays.rs`, and `main.rs`: Added `widgets.json` state persistence, `D1`/`D2` display enumeration and corner snapping, off-screen window rescue, system tray controls (including click-through overlay unlock), and `--dump-once` JSON verification mode.
 - Created `i:\hwmon\package.json`, `tsconfig.json`, `vite.config.ts`, `index.html`, `src\tokens.css`, `src\styles.css`, `src\types.ts`, `src\widgets\registry.ts`, and `src\main.ts`: Built the token-driven compact widget UI, extensible widget registry, custom sensor picker, and header monitor switcher (`0` errors/warnings in TypeScript, Vite, and `sloplint`).
 - Created `i:\hwmon\.gitignore` and `i:\hwmon\README.md`: Added repository ignore rules and build/customization documentation.
+
+## [2026-12-27 21:32:00 +06:00]
+**Summary:** Enabled Tauri `custom-protocol` feature by default so standalone release builds embed `dist/` assets instead of connecting to `localhost:1420`, then rebuilt and relaunched `hwmon.exe`.
+**Changes:**
+- Modified `i:\hwmon\src-tauri\Cargo.toml`: Added `[features] default = ["custom-protocol"]` (`custom-protocol = ["tauri/custom-protocol"]`).
