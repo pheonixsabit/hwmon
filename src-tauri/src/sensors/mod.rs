@@ -20,6 +20,15 @@ pub struct SensorReading {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct ProcessUsage {
+    pub name: String,
+    pub count: u32,
+    pub cpu_percent: f32,
+    pub memory_mb: f32,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct HardwareSnapshot {
     pub timestamp_ms: u64,
     pub cpu_name: String,
@@ -53,6 +62,8 @@ pub struct HardwareSnapshot {
 
     pub active_sources: Vec<String>,
     pub extra_sensors: Vec<SensorReading>,
+    pub top_cpu_processes: Vec<ProcessUsage>,
+    pub top_mem_processes: Vec<ProcessUsage>,
 }
 
 pub struct SensorAggregator {

@@ -1,7 +1,7 @@
-use super::{HardwareSnapshot, SensorReading};
+use super::{HardwareSnapshot, ProcessUsage, SensorReading};
 use std::collections::HashMap;
-use std::time::Instant;
-use sysinfo::{Networks, System};
+use std::time::{Duration, Instant};
+use sysinfo::{Networks, ProcessRefreshKind, ProcessesToUpdate, System};
 
 #[derive(Clone, Debug)]
 struct GpuAdapterInfo {
@@ -130,6 +130,9 @@ pub struct NativeWinCollector {
     sys: System,
     networks: Networks,
     last_net_instant: Instant,
+    last_proc_instant: Option<Instant>,
+    cached_top_cpu: Vec<ProcessUsage>,
+    cached_top_mem: Vec<ProcessUsage>,
     gpu_info: GpuAdapterInfo,
     #[cfg(windows)]
     pdh: Option<PdhCounters>,
@@ -140,6 +143,11 @@ impl NativeWinCollector {
         let mut sys = System::new();
         sys.refresh_cpu_all();
         sys.refresh_memory();
+        sys.refresh_processes_specifics(
+            ProcessesToUpdate::All,
+            true,
+            ProcessRefreshKind::new().with_cpu().with_memory(),
+        );
 
         let networks = Networks::new_with_refreshed_list();
         let gpu_info = detect_primary_gpu();
@@ -150,6 +158,9 @@ impl NativeWinCollector {
             sys,
             networks,
             last_net_instant: Instant::now(),
+            last_proc_instant: None,
+            cached_top_cpu: Vec::new(),
+            cached_top_mem: Vec::new(),
             gpu_info,
             #[cfg(windows)]
             pdh,
@@ -242,6 +253,23 @@ impl NativeWinCollector {
             });
         }
 
+        let logical_cpus = (cpus.len().max(1)) as f32;
+        let should_refresh_procs = self
+            .last_proc_instant
+            .map(|t| t.elapsed() >= Duration::from_millis(1800))
+            .unwrap_or(true);
+        if should_refresh_procs {
+            self.sys.refresh_processes_specifics(
+                ProcessesToUpdate::All,
+                true,
+                ProcessRefreshKind::new().with_cpu().with_memory(),
+            );
+            let (top_cpu, top_mem) = compute_top_processes(&self.sys, logical_cpus);
+            self.cached_top_cpu = top_cpu;
+            self.cached_top_mem = top_mem;
+            self.last_proc_instant = Some(Instant::now());
+        }
+
         HardwareSnapshot {
             timestamp_ms,
             cpu_name,
@@ -271,8 +299,77 @@ impl NativeWinCollector {
             disk_write_bps,
             active_sources: vec!["Windows Native / PDH".to_string()],
             extra_sensors,
+            top_cpu_processes: self.cached_top_cpu.clone(),
+            top_mem_processes: self.cached_top_mem.clone(),
         }
     }
+}
+
+fn compute_top_processes(sys: &System, logical_cpus: f32) -> (Vec<ProcessUsage>, Vec<ProcessUsage>) {
+    let mut grouped: HashMap<String, ProcessUsage> = HashMap::new();
+
+    for (pid, proc_) in sys.processes() {
+        let raw_pid = pid.as_u32();
+        if raw_pid == 0 {
+            continue;
+        }
+        let raw_name = proc_.name().to_string_lossy();
+        let trimmed = raw_name.trim();
+        if trimmed.is_empty()
+            || trimmed.eq_ignore_ascii_case("System Idle Process")
+            || trimmed.eq_ignore_ascii_case("Idle")
+            || trimmed.eq_ignore_ascii_case("Memory Compression")
+        {
+            continue;
+        }
+
+        let display_name = trimmed
+            .strip_suffix(".exe")
+            .or_else(|| trimmed.strip_suffix(".EXE"))
+            .unwrap_or(trimmed)
+            .to_string();
+        let key = display_name.to_ascii_lowercase();
+
+        let cpu_pct = (proc_.cpu_usage() / logical_cpus).clamp(0.0, 100.0);
+        let mem_mb = (proc_.memory() as f64 / (1024.0 * 1024.0)) as f32;
+
+        grouped
+            .entry(key)
+            .and_modify(|e| {
+                e.count += 1;
+                e.cpu_percent = (e.cpu_percent + cpu_pct).clamp(0.0, 100.0);
+                e.memory_mb += mem_mb;
+            })
+            .or_insert(ProcessUsage {
+                name: display_name,
+                count: 1,
+                cpu_percent: cpu_pct,
+                memory_mb: mem_mb,
+            });
+    }
+
+    let mut by_cpu: Vec<ProcessUsage> = grouped.values().cloned().collect();
+    by_cpu.sort_by(|a, b| {
+        b.cpu_percent
+            .partial_cmp(&a.cpu_percent)
+            .unwrap_or(std::cmp::Ordering::Equal)
+            .then_with(|| {
+                b.memory_mb
+                    .partial_cmp(&a.memory_mb)
+                    .unwrap_or(std::cmp::Ordering::Equal)
+            })
+    });
+    by_cpu.truncate(3);
+
+    let mut by_mem: Vec<ProcessUsage> = grouped.into_values().collect();
+    by_mem.sort_by(|a, b| {
+        b.memory_mb
+            .partial_cmp(&a.memory_mb)
+            .unwrap_or(std::cmp::Ordering::Equal)
+    });
+    by_mem.truncate(3);
+
+    (by_cpu, by_mem)
 }
 
 #[cfg(windows)]

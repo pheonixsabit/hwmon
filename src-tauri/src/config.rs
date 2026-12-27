@@ -92,6 +92,15 @@ impl Default for WidgetConfig {
                     show_details: true,
                     sensor_id: None,
                 },
+                TileConfig {
+                    id: "processes".to_string(),
+                    kind: "processes".to_string(),
+                    title: "Top processes".to_string(),
+                    enabled: true,
+                    show_graph: false,
+                    show_details: true,
+                    sensor_id: None,
+                },
             ],
         }
     }
@@ -123,7 +132,18 @@ pub fn load_or_init_config(path: &Path) -> WidgetConfig {
         if let Ok(mut parsed) = serde_json::from_str::<WidgetConfig>(&raw) {
             parsed.poll_interval_ms = parsed.poll_interval_ms.clamp(250, 5000);
             parsed.opacity_percent = parsed.opacity_percent.clamp(45, 100);
-            // Never boot trapped in click-through mode without user toggling it
+            if !parsed.tiles.iter().any(|t| t.kind == "processes") {
+                parsed.tiles.push(TileConfig {
+                    id: "processes".to_string(),
+                    kind: "processes".to_string(),
+                    title: "Top processes".to_string(),
+                    enabled: true,
+                    show_graph: false,
+                    show_details: true,
+                    sensor_id: None,
+                });
+                let _ = write_config_file(path, &parsed);
+            }
             return parsed;
         }
     }

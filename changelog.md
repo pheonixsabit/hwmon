@@ -31,3 +31,10 @@
 **Changes:**
 - Modified `i:\hwmon\src\tokens.css` & `i:\hwmon\src\styles.css`: Styled default `:root` tokens for AMD Radeon (`#f0323c` crimson accent, `#ff7a29` Ryzen orange secondary, translucent dark carbon surface, top crimson accent border, frosted blur) and preserved `:root[data-theme="graphite"]`.
 - Modified `i:\hwmon\src-tauri\src\config.rs`, `i:\hwmon\src\types.ts`, `i:\hwmon\src\main.ts`, and `i:\hwmon\widgets.json`: Added persisted `theme` (`"amd"` default), lowered default `opacityPercent` to `78`, and added a Theme selector in the Customize drawer.
+
+## [2026-12-27 22:05:35 +06:00]
+**Summary:** Added the "Top processes" widget tile tracking the most resource-hungry CPU and memory apps in both compact and expanded modes, rebuilt `hwmon.exe`, and relaunched on Display 2.
+**Changes:**
+- Modified `i:\hwmon\src-tauri\src\sensors\mod.rs` and `native_win.rs`: Added `ProcessUsage` and throttled (1.8 s) grouped process sampling (`topCpuProcesses`, `topMemProcesses`) normalized to 0–100% total CPU while excluding idle system processes.
+- Modified `i:\hwmon\src-tauri\src\config.rs`: Added the `processes` tile to defaults and auto-migrated existing `widgets.json` configs to include it.
+- Modified `i:\hwmon\src\types.ts`, `src\widgets\registry.ts`, and `src\styles.css`: Registered the `processes` widget showing top CPU and top RAM consumers in compact mode and a top-3 CPU + top RAM breakdown in expanded mode.

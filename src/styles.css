@@ -309,6 +309,44 @@ input:focus-visible {
   white-space: nowrap;
 }
 
+.proc-list,
+.proc-compact-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.proc-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  min-width: 0;
+}
+
+.proc-tag {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-bar);
+}
+
+.proc-tag.tag-secondary {
+  color: var(--color-secondary);
+  background: var(--color-secondary-soft);
+}
+
+.proc-name {
+  color: var(--color-ink);
+  white-space: nowrap;
+  overflow: clip;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
 .threads-strip {
   display: grid;
   grid-auto-flow: column;

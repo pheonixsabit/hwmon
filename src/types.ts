@@ -9,6 +9,13 @@ export interface SensorReading {
   source: string;
 }
 
+export interface ProcessUsage {
+  name: string;
+  count: number;
+  cpuPercent: number;
+  memoryMb: number;
+}
+
 export interface HardwareSnapshot {
   timestampMs: number;
   cpuName: string;
@@ -42,6 +49,8 @@ export interface HardwareSnapshot {
 
   activeSources: string[];
   extraSensors: SensorReading[];
+  topCpuProcesses: ProcessUsage[];
+  topMemProcesses: ProcessUsage[];
 }
 
 export interface TileConfig {

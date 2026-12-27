@@ -62,3 +62,10 @@
 1. Update `src/tokens.css` and `src/styles.css` with the translucent AMD Radeon/Ryzen theme (default `78%` surface opacity, frosted blur, crimson accent, Ryzen orange secondary, crimson top hairline) plus an optional Graphite theme toggle.
 2. Add `theme` (`"amd"` default) and `opacity_percent: 78` to `src-tauri/src/config.rs`, `src/types.ts`, `src/main.ts`, and `widgets.json`.
 3. Build frontend, verify `sloplint`, rebuild `hwmon.exe --release`, relaunch on Display 2, log to `changelog.md`, and push to GitHub.
+
+## [2026-12-27 22:02:59 +06:00]
+**Intent:** Add a "most resource-hungry process" widget tile showing top CPU and memory consumers in both compact and expanded views.
+**Planned Approach:**
+1. Extend `HardwareSnapshot` (`src-tauri/src/sensors/mod.rs` and `native_win.rs`) with throttled (2s) low-overhead `sysinfo` process sampling grouped by executable name (normalized to 0–100% total CPU like Task Manager, excluding System Idle), exposing `topCpuProcesses` and `topMemProcesses`.
+2. Add the `"processes"` tile to `WidgetConfig` defaults (and auto-add to existing `widgets.json` if missing) in `src-tauri/src/config.rs`.
+3. Register the `"processes"` widget in `src/widgets/registry.ts` with compact and expanded layouts, rebuild frontend + `sloplint` + release `hwmon.exe`, verify live process output via `--dump-once`, relaunch on Display 2, log to `changelog.md`, and push to GitHub.

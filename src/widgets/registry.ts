@@ -313,7 +313,104 @@ registerWidget({
   },
 });
 
-// 5. Extensible custom sensor widget (binds to any native, Afterburner, or LHM sensor ID)
+// 5. Most resource-hungry processes widget
+function formatMemMb(mb: number): string {
+  if (mb >= 1024) {
+    return `${(mb / 1024).toFixed(2)} GiB`;
+  }
+  return `${Math.round(mb)} MB`;
+}
+
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+registerWidget({
+  kind: "processes",
+  defaultTitle: "Top processes",
+  update(el, { tile, snapshot, compactMode }) {
+    const topCpu = snapshot.topCpuProcesses[0];
+    const topMem = snapshot.topMemProcesses[0];
+
+    if (!topCpu && !topMem) {
+      el.innerHTML = `
+        <div class="metric-head">
+          <span class="metric-label">${tile.title}</span>
+          <span class="meta-key">Sampling…</span>
+        </div>
+      `;
+      return;
+    }
+
+    const cpuLabel = topCpu
+      ? `${escapeHtml(topCpu.name)}${topCpu.count > 1 ? ` (${topCpu.count})` : ""}`
+      : "None";
+    const memLabel = topMem
+      ? `${escapeHtml(topMem.name)}${topMem.count > 1 ? ` (${topMem.count})` : ""}`
+      : "None";
+
+    if (compactMode) {
+      el.innerHTML = `
+        <div class="metric-head">
+          <span class="metric-label">${tile.title}</span>
+          <span class="metric-primary-val">${topCpu ? `${topCpu.cpuPercent.toFixed(1)}%` : "0.0%"}</span>
+        </div>
+        <div class="proc-compact-list">
+          <div class="proc-row">
+            <span class="proc-tag">CPU</span>
+            <span class="proc-name" title="${cpuLabel}">${cpuLabel}</span>
+            <span class="meta-val">${topCpu ? `${topCpu.cpuPercent.toFixed(1)}%` : "0.0%"}</span>
+          </div>
+          <div class="proc-row">
+            <span class="proc-tag tag-secondary">RAM</span>
+            <span class="proc-name" title="${memLabel}">${memLabel}</span>
+            <span class="meta-val">${topMem ? formatMemMb(topMem.memoryMb) : "0 MB"}</span>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    const cpuRows = snapshot.topCpuProcesses
+      .map((p) => {
+        const label = `${escapeHtml(p.name)}${p.count > 1 ? ` (${p.count})` : ""}`;
+        return `<div class="proc-row">
+          <span class="proc-tag">CPU</span>
+          <span class="proc-name" title="${label}">${label}</span>
+          <span class="meta-val">${p.cpuPercent.toFixed(1)}% / ${formatMemMb(p.memoryMb)}</span>
+        </div>`;
+      })
+      .join("");
+
+    const memRow = topMem
+      ? `<div class="proc-row">
+          <span class="proc-tag tag-secondary">RAM</span>
+          <span class="proc-name" title="${memLabel}">${memLabel}</span>
+          <span class="meta-val">${formatMemMb(topMem.memoryMb)}</span>
+        </div>`
+      : "";
+
+    el.innerHTML = `
+      <div class="metric-head">
+        <div class="metric-title-group">
+          <span class="metric-label">${tile.title}</span>
+          <span class="metric-sublabel">Most resource-hungry apps</span>
+        </div>
+        <span class="metric-primary-val">${topCpu ? `${topCpu.cpuPercent.toFixed(1)}%` : "0.0%"}</span>
+      </div>
+      <div class="proc-list">
+        ${cpuRows}
+        ${memRow}
+      </div>
+    `;
+  },
+});
+
+// 6. Extensible custom sensor widget (binds to any native, Afterburner, or LHM sensor ID)
 registerWidget({
   kind: "custom_sensor",
   defaultTitle: "Custom sensor",
